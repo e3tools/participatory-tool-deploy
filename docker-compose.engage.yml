@@ -35,7 +35,7 @@ services:
       context: ./frappe
       dockerfile: Dockerfile.engage
     # image: ${DOCKERHUB_USER}/frappe-backend-multiple-sites:${VERSION}
-    image: ${DOCKERHUB_USER}/frappe-backend:${VERSION}
+    image: ${DOCKERHUB_USER}/engage-backend:${VERSION}
     env_file:
       - .env
     volumes:

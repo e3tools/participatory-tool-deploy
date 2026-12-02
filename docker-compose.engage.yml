@@ -28,6 +28,7 @@ services:
 
   redis-queue:
     image: redis:7-alpine
+    restart: unless-stopped
     networks:
       - app-network
 

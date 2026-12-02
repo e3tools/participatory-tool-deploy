@@ -15,17 +15,20 @@ services:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
     volumes:
       - db-data:/var/lib/mysql
+    restart: unless-stopped
     networks:
       - app-network
 
   # Redis Caching & Queue
   redis-cache:
     image: redis:7-alpine
+    restart: unless-stopped
     networks:
       - app-network
 
   redis-queue:
     image: redis:7-alpine
+    restart: unless-stopped
     networks:
       - app-network
 
@@ -43,6 +46,7 @@ services:
       - db
       - redis-cache
       - redis-queue
+    restart: unless-stopped
     networks:
       - app-network
 
@@ -246,6 +250,7 @@ services:
       - homabay-react
       - makueni-react
       # - nyeri-engage-app
+    restart: unless-stopped
     networks:
       - app-network
 

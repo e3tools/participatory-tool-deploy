@@ -11,6 +11,7 @@ services:
       - --collation-server=utf8mb4_unicode_ci
       - --max-allowed-packet=512M
       - --innodb-file-per-table=1
+    restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
     volumes:
@@ -21,6 +22,7 @@ services:
   # Redis Caching & Queue
   redis-cache:
     image: redis:7-alpine
+    restart: unless-stopped
     networks:
       - app-network
 
@@ -35,7 +37,7 @@ services:
       context: ./frappe
       dockerfile: Dockerfile.engage
     # image: ${DOCKERHUB_USER}/frappe-backend-multiple-sites:${VERSION}
-    image: ${DOCKERHUB_USER}/engage-backend:${VERSION}
+    image: ${DOCKERHUB_USER}/engage-pmts-backend:${VERSION}
     env_file:
       - .env
     volumes:
@@ -45,6 +47,7 @@ services:
       - db
       - redis-cache
       - redis-queue
+    restart: unless-stopped
     networks:
       - app-network
 
@@ -170,6 +173,7 @@ services:
       - homabay-engage-app
       - makueni-engage-app
       - vihiga-engage-app
+    restart: unless-stopped
     networks:
       - app-network
 
